@@ -19,6 +19,5 @@ button {
 .squareDiv {
   border: 1px solid black;
   box-sizing: border-box;
-  flex-grow: 1;
   aspect-ratio: 1 / 1;
 }

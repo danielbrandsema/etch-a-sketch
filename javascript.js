@@ -18,21 +18,20 @@ button.addEventListener('click', () => {
         squareDiv.style.flexBasis = `${squareSize}%`;
         container.appendChild(squareDiv);
         }
+    const squares = document.querySelectorAll('.squareDiv')
+
+    squares.forEach(squareDiv => {
+        let timeoutId;
+
+        squareDiv.addEventListener("mouseover", (event) => {
+            clearTimeout (timeoutId);
+            event.target.style.backgroundColor = "purple";
+        });
+
+        squareDiv.addEventListener("mouseout", (event) => {
+            timeoutId = setTimeout(() => {
+                event.target.style.backgroundColor = "";
+            }, 3000);
+        });
+    });
 })
-
-const squares = document.querySelectorAll('.squareDiv')
-
-squares.forEach(squareDiv => {
-    let timeoutId;
-
-    squareDiv.addEventListener("mouseover", (event) => {
-        clearTimeout (timeoutId);
-        event.target.style.backgroundColor = "purple";
-    });
-
-    squareDiv.addEventListener("mouseout", (event) => {
-        timeoutId = setTimeout(() => {
-            event.target.style.backgroundColor = "";
-        }, 2000);
-    });
-});

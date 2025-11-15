@@ -25,7 +25,13 @@ button.addEventListener('click', () => {
 
         squareDiv.addEventListener("mouseover", (event) => {
             clearTimeout (timeoutId);
-            event.target.style.backgroundColor = "purple";
+            function colorGen() {
+                let color1 = Math.floor(Math.random() * 255) + 1;
+                let color2 = Math.floor(Math.random() * 255) + 1;
+                let color3 = Math.floor(Math.random() * 255) + 1;
+                event.target.style.backgroundColor = 'rgb('+ color1 +','+ color2 +','+ color3 +')';
+            };
+            colorGen();
         });
 
         squareDiv.addEventListener("mouseout", (event) => {
